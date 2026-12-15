@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "My Platform",
-  description: "Initial Next.js frontend project setup.",
+  title: "SaiBooks Pro — Billing & GST Accounting",
+  description: "Professional Billing and GST Accounting for Sai Sign & Graphics.",
 };
 
 export default function RootLayout({

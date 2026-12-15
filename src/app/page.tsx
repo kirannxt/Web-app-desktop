@@ -1,117 +1,123 @@
-"use client";
-
-import * as React from "react";
+import { LoginForm } from "@/features/auth/LoginForm";
 import {
-  Check,
-  Code2,
-  Copy,
-  Layers3,
-  LayoutGrid,
-  Sparkles,
-  Terminal,
+  FileText,
+  BarChart3,
+  ShieldCheck,
+  Zap,
+  Receipt,
+  TrendingUp,
 } from "lucide-react";
 
-const SETUP_PILLARS = [
-  {
-    title: "App Router Ready",
-    description:
-      "Structured with Next.js App Router and modular directories ready for future routes and features.",
-    icon: LayoutGrid,
-  },
-  {
-    title: "Strict TypeScript",
-    description:
-      "Configured with strict compiler checks to keep components and shared contracts predictable.",
-    icon: Code2,
-  },
-  {
-    title: "Cross-Platform Base",
-    description:
-      "Clean frontend boundary designed to support web first and desktop targets later without rewrites.",
-    icon: Layers3,
-  },
-] as const;
+const FEATURES = [
+  { icon: Receipt, label: "GST Invoicing", desc: "GSTIN-compliant bills in seconds" },
+  { icon: BarChart3, label: "P&L Reports", desc: "Real-time profit & loss insights" },
+  { icon: FileText, label: "E-Way Bills", desc: "Generate & track e-way bills" },
+  { icon: TrendingUp, label: "Sales Analytics", desc: "Visual dashboards & trends" },
+  { icon: ShieldCheck, label: "Audit Ready", desc: "Organised records for CA filing" },
+  { icon: Zap, label: "Fast Billing", desc: "Create invoices in under 30 s" },
+];
 
-export default function HomePage() {
-  const [copied, setCopied] = React.useState(false);
-
-
-
+export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="border-b border-border bg-surface/90 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Layers3 className="size-4" aria-hidden="true" />
-            </div>
-            <span className="text-sm font-semibold tracking-tight">
-              My Platform
-            </span>
-          </div>
+    <div
+      className="relative flex min-h-screen w-full overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(135deg, #dde8ff 0%, #ede8ff 40%, #fce8f0 70%, #fff0f3 100%)",
+      }}
+    >
+      {/* Decorative blobs */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full opacity-30 blur-3xl"
+        style={{ background: "radial-gradient(circle, #a5b4fc, transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
+        style={{ background: "radial-gradient(circle, #f9a8d4, transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/3 h-64 w-64 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
+        style={{ background: "radial-gradient(circle, #c0152a, transparent 70%)" }}
+      />
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-emerald-500"
-            />
-            Initial Setup
-          </span>
+      {/* ── Left branding panel (desktop only) ── */}
+      <div className="relative hidden flex-col justify-between p-10 lg:flex lg:w-[52%] xl:w-[55%]">
+        {/* Top brand mark */}
+        <div className="flex items-center gap-3">
+          <div
+            className="flex h-10 w-10 items-center justify-center rounded-xl"
+            style={{
+              background: "linear-gradient(135deg, #c0152a 0%, #8b0e1c 100%)",
+              boxShadow: "0 6px 20px rgba(192,21,42,0.35)",
+            }}
+          >
+            <span className="text-base font-black text-white">S</span>
+          </div>
+          <div>
+            <p className="text-sm font-black tracking-tight text-foreground">
+              SaiBooks <span style={{ color: "var(--brand)" }}>Pro</span>
+            </p>
+            <p className="text-[10px] text-muted-foreground">Billing &amp; GST Accounting</p>
+          </div>
         </div>
-      </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 sm:py-16">
-        <section className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
-            <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
-            Next.js + TypeScript + Tailwind CSS
+        {/* Centre hero text */}
+        <div className="max-w-md">
+          <div
+            className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-white"
+            style={{ background: "linear-gradient(90deg, #c0152a, #8b0e1c)" }}
+          >
+            <Zap className="size-3" /> Trusted by Sai Sign &amp; Graphics
           </div>
-
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Welcome to My Platform
-          </h1>
-
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Your clean frontend workspace is initialized and ready. Start
-            building your application shell, reusable UI primitives, and feature
-            modules when you&apos;re ready.
+          <h2 className="text-4xl font-black leading-tight tracking-tight text-foreground xl:text-5xl">
+            Smart Billing,<br />
+            <span style={{ color: "var(--brand)" }}>Zero Hassle.</span>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Manage invoices, GST returns, and business analytics — all from one
+            powerful platform built for Indian businesses.
           </p>
 
-         
-        </section>
-
-        <section
-          aria-label="Project setup highlights"
-          className="mt-12 grid gap-4 sm:grid-cols-3"
-        >
-          {SETUP_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
+          {/* Feature grid */}
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            {FEATURES.map(({ icon: Icon, label, desc }) => (
               <div
-                key={pillar.title}
-                className="rounded-xl border border-border bg-surface p-5 text-left shadow-xs"
+                key={label}
+                className="flex items-start gap-3 rounded-2xl border border-white/60 bg-white/50 p-3.5 backdrop-blur-sm"
               >
-                <div className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-muted text-primary">
-                  <Icon className="size-4" aria-hidden="true" />
+                <div
+                  className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                  style={{ background: "var(--brand-light)" }}
+                >
+                  <Icon className="size-4" style={{ color: "var(--brand)" }} />
                 </div>
-                <h2 className="mt-3.5 text-sm font-semibold text-foreground">
-                  {pillar.title}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {pillar.description}
-                </p>
+                <div>
+                  <p className="text-xs font-semibold text-foreground">{label}</p>
+                  <p className="text-[11px] text-muted-foreground">{desc}</p>
+                </div>
               </div>
-            );
-          })}
-        </section>
-      </main>
-
-      <footer className="border-t border-border bg-surface/60">
-        <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between px-4 text-xs text-muted-foreground sm:px-6">
-          <span>Edit src/app/page.tsx to customize this page</span>
-          <span>UI Foundation</span>
+            ))}
+          </div>
         </div>
-      </footer>
+
+        {/* Bottom tagline */}
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Sai Sign &amp; Graphics · All rights reserved
+        </p>
+      </div>
+
+      {/* ── Right login panel ── */}
+      <div className="flex w-full items-center justify-center px-4 py-8 sm:px-8 lg:w-[48%] xl:w-[45%]">
+        <div
+          className="w-full max-w-md rounded-3xl border border-white/70 bg-white/80 p-7 shadow-2xl backdrop-blur-xl sm:p-9"
+          style={{ boxShadow: "0 24px 64px rgba(15,23,42,0.12)" }}
+        >
+          <LoginForm />
+        </div>
+      </div>
     </div>
   );
 }
