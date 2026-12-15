@@ -1,0 +1,101 @@
+"use client";
+
+import * as React from "react";
+import { useAuth } from "@/lib/auth";
+import { getCurrentFY } from "@/lib/format";
+import { Search, Plus, Bell, ChevronDown, Menu, Calendar } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface TopbarProps {
+  onMenuClick: () => void;
+}
+
+export function Topbar({ onMenuClick }: TopbarProps) {
+  const { user, signOut } = useAuth();
+  const [profileOpen, setProfileOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    function handler(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setProfileOpen(false);
+    }
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md">
+      {/* Hamburger (mobile) */}
+      <button onClick={onMenuClick} className="lg:hidden text-muted-foreground hover:text-foreground">
+        <Menu className="size-5" />
+      </button>
+
+      {/* Search */}
+      <div className="relative hidden sm:flex flex-1 max-w-sm items-center">
+        <Search className="absolute left-3 size-3.5 text-muted-foreground" />
+        <input
+          type="search"
+          placeholder="Search invoices, parties, items…"
+          className="w-full rounded-xl border border-border bg-surface-muted py-2 pl-9 pr-4 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+        />
+      </div>
+
+      <div className="ml-auto flex items-center gap-2">
+        {/* FY selector */}
+        <div className="hidden md:flex items-center gap-1.5 rounded-xl border border-border bg-surface-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">
+          <Calendar className="size-3.5" />
+          {getCurrentFY()}
+        </div>
+
+        {/* Action buttons */}
+        <button className="hidden sm:flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
+          style={{ background: "linear-gradient(135deg,#c0152a,#8b0e1c)" }}>
+          <Plus className="size-3.5" /> Sale
+        </button>
+        <button className="hidden sm:flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-blue-700">
+          <Plus className="size-3.5" /> Purchase
+        </button>
+        <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-700">
+          <Plus className="size-3.5" /> Payment In
+        </button>
+
+        {/* Notifications */}
+        <button className="relative rounded-xl border border-border p-2 text-muted-foreground hover:text-foreground">
+          <Bell className="size-4" />
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-white" style={{ background: "var(--brand)" }}>3</span>
+        </button>
+
+        {/* Profile dropdown */}
+        <div className="relative" ref={ref}>
+          <button
+            onClick={() => setProfileOpen((v) => !v)}
+            className="flex items-center gap-2 rounded-xl border border-border px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted"
+          >
+            <div className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-black text-white" style={{ background: "linear-gradient(135deg,#c0152a,#8b0e1c)" }}>
+              {user?.name?.[0] ?? "U"}
+            </div>
+            <span className="hidden md:block max-w-[100px] truncate">{user?.name ?? "User"}</span>
+            <ChevronDown className={cn("size-3 transition-transform", profileOpen && "rotate-180")} />
+          </button>
+
+          {profileOpen && (
+            <div className="absolute right-0 top-full mt-2 w-52 rounded-2xl border border-border bg-white p-1 shadow-xl">
+              <div className="px-3 py-2 border-b border-border mb-1">
+                <p className="text-xs font-bold text-foreground">{user?.name}</p>
+                <p className="text-[11px] text-muted-foreground truncate">{user?.email}</p>
+                <p className="text-[11px] text-muted-foreground">{user?.company}</p>
+              </div>
+              <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs text-muted-foreground hover:bg-surface-muted">Profile Settings</button>
+              <button
+                onClick={signOut}
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
