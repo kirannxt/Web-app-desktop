@@ -8,9 +8,9 @@ export function StockCard() {
   return (
     <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-foreground">Stock Inventory</h3>
+        <h3 className="text-fluid-base font-bold text-foreground">Stock Inventory</h3>
         {lowCount > 0 && (
-          <span className="flex items-center gap-1 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
+          <span className="flex items-center gap-1 rounded-lg bg-red-50 px-2.5 py-1 text-fluid-xs font-bold text-red-600">
             <AlertTriangle className="size-3" /> {lowCount} Low Stock
           </span>
         )}
@@ -26,11 +26,11 @@ export function StockCard() {
             )}
           >
             <div className="flex items-center gap-2">
-              <Package className={cn("size-3.5", item.low ? "text-amber-600" : "text-muted-foreground")} />
-              <span className="text-xs font-medium text-foreground">{item.name}</span>
+              <Package className={cn("size-3.5 shrink-0", item.low ? "text-amber-600" : "text-muted-foreground")} />
+              <span className="text-fluid-xs font-medium text-foreground">{item.name}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className={cn("text-xs font-bold", item.low ? "text-red-600" : "text-foreground")}>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={cn("text-fluid-xs font-bold", item.low ? "text-red-600" : "text-foreground")}>
                 {item.qty} {item.unit}
               </span>
               {item.low && <AlertTriangle className="size-3 text-amber-500" />}
@@ -39,7 +39,10 @@ export function StockCard() {
         ))}
       </div>
 
-      <button className="mt-4 w-full rounded-xl border border-border py-2 text-xs font-bold text-foreground transition hover:bg-surface-muted">
+      <button
+        className="mt-4 w-full rounded-xl py-2 text-fluid-xs font-bold text-white transition hover:opacity-90"
+        style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+      >
         View Full Inventory
       </button>
     </div>

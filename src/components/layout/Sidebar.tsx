@@ -49,13 +49,13 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
         href={href}
         onClick={onMobileClose}
         className={cn(
-          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-fluid-sm font-medium transition-all duration-150",
           active
             ? "text-white shadow-md"
             : "text-slate-400 hover:bg-white/10 hover:text-white",
           collapsed && "justify-center px-2"
         )}
-        style={active ? { background: "linear-gradient(135deg,#c0152a,#8b0e1c)", boxShadow: "0 4px 12px rgba(192,21,42,0.4)" } : {}}
+        style={active ? { background: "linear-gradient(135deg,#0d7377,#085f63)", boxShadow: "0 4px 12px rgba(13,115,119,0.45)" } : {}}
         title={collapsed ? label : undefined}
       >
         <Icon className="size-4 shrink-0" />
@@ -65,16 +65,17 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col" style={{ background: "linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%)" }}>
+    <div className="flex h-full flex-col" style={{ background: "linear-gradient(180deg,#0a1628 0%,#0d2137 100%)" }}>
       {/* Logo */}
       <div className={cn("flex items-center gap-3 border-b border-white/10 px-4 py-4", collapsed && "justify-center px-2")}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "linear-gradient(135deg,#c0152a,#8b0e1c)" }}>
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}>
           <span className="text-base font-black text-white">S</span>
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <p className="text-sm font-black text-white">SaiBooks <span style={{ color: "#f87171" }}>Pro</span></p>
-            <p className="truncate text-[10px] text-slate-400">Billing & GST Accounting</p>
+            <p className="text-fluid-sm font-black text-white">SaiBooks <span style={{ color: "#5eead4" }}>Pro</span></p>
+            
+            <p className="truncate text-fluid-xs text-slate-400">Billing & GST Accounting</p>
           </div>
         )}
         {!collapsed && (
@@ -85,7 +86,7 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
       </div>
 
       {/* Main nav */}
-      <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-0.5">
+      <nav className="sidebar-scroll flex-1 overflow-y-auto px-2 py-3 space-y-0.5">
         {NAV.map((item) => <NavItem key={item.href} {...item} />)}
       </nav>
 

@@ -28,8 +28,8 @@ export function SalesChart() {
     <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-foreground">Sales & Purchase Overview</h3>
-          <p className="text-xs text-muted-foreground">Current Financial Year</p>
+          <h3 className="text-fluid-base font-bold text-foreground">Sales & Purchase Overview</h3>
+          <p className="text-fluid-xs text-muted-foreground">Current Financial Year</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {FILTERS.map((f) => (
@@ -37,11 +37,12 @@ export function SalesChart() {
               key={f.value}
               onClick={() => setFilter(f.value)}
               className={cn(
-                "rounded-lg px-3 py-1 text-xs font-semibold transition",
+                "rounded-lg px-3 py-1 text-fluid-xs font-semibold transition",
                 filter === f.value
-                  ? "bg-foreground text-white"
+                  ? "text-white"
                   : "bg-surface-muted text-muted-foreground hover:text-foreground"
               )}
+              style={filter === f.value ? { background: "linear-gradient(135deg,#0d7377,#085f63)" } : {}}
             >
               {f.label}
             </button>
@@ -49,24 +50,23 @@ export function SalesChart() {
         </div>
       </div>
 
-      {/* Summary row */}
       <div className="mb-4 flex flex-wrap gap-4">
         {(filter === "both" || filter === "sale") && (
           <div>
-            <p className="text-[11px] text-muted-foreground">Total Sales</p>
-            <p className="text-base font-black text-blue-600">{formatINR(totalSale)}</p>
+            <p className="text-fluid-xs text-muted-foreground">Total Sales</p>
+            <p className="text-fluid-lg font-black text-blue-600">{formatINR(totalSale)}</p>
           </div>
         )}
         {(filter === "both" || filter === "purchase") && (
           <div>
-            <p className="text-[11px] text-muted-foreground">Total Purchases</p>
-            <p className="text-base font-black text-amber-600">{formatINR(totalPurchase)}</p>
+            <p className="text-fluid-xs text-muted-foreground">Total Purchases</p>
+            <p className="text-fluid-lg font-black text-amber-600">{formatINR(totalPurchase)}</p>
           </div>
         )}
         {filter === "both" && (
           <div>
-            <p className="text-[11px] text-muted-foreground">Gross Margin</p>
-            <p className="text-base font-black text-emerald-600">+{growth}%</p>
+            <p className="text-fluid-xs text-muted-foreground">Gross Margin</p>
+            <p className="text-fluid-lg font-black" style={{ color: "var(--brand)" }}>+{growth}%</p>
           </div>
         )}
       </div>
@@ -75,25 +75,25 @@ export function SalesChart() {
         <AreaChart data={MOCK_CHART_DATA} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="gradSale" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+              <stop offset="5%" stopColor="#0d7377" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#0d7377" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gradPurchase" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.3} />
+              <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.35} />
               <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-          <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={false} tickLine={false}
+          <CartesianGrid strokeDasharray="3 3" stroke="#e0f2f1" />
+          <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#4a6572" }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fontSize: 11, fill: "#4a6572" }} axisLine={false} tickLine={false}
             tickFormatter={(v: number) => `₹${(v / 1000).toFixed(0)}k`} />
           <Tooltip
             formatter={(value, name) => [formatINR(Number(value)), name === "sale" ? "Sales" : "Purchases"]}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 12 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #c8e6e8", fontSize: 12 }}
           />
           <Legend formatter={(v) => v === "sale" ? "Sales" : "Purchases"} wrapperStyle={{ fontSize: 12 }} />
           {(filter === "both" || filter === "sale") && (
-            <Area type="monotone" dataKey="sale" stroke="#3b82f6" strokeWidth={2} fill="url(#gradSale)" dot={false} activeDot={{ r: 4 }} />
+            <Area type="monotone" dataKey="sale" stroke="#0d7377" strokeWidth={2} fill="url(#gradSale)" dot={false} activeDot={{ r: 4 }} />
           )}
           {(filter === "both" || filter === "purchase") && (
             <Area type="monotone" dataKey="purchase" stroke="#f59e0b" strokeWidth={2} fill="url(#gradPurchase)" dot={false} activeDot={{ r: 4 }} />

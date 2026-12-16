@@ -24,7 +24,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-white/90 px-3 backdrop-blur-md sm:gap-3 sm:px-4">
       {/* Hamburger (mobile) */}
       <button onClick={onMenuClick} className="lg:hidden text-muted-foreground hover:text-foreground">
         <Menu className="size-5" />
@@ -36,42 +36,52 @@ export function Topbar({ onMenuClick }: TopbarProps) {
         <input
           type="search"
           placeholder="Search invoices, parties, items…"
-          className="w-full rounded-xl border border-border bg-surface-muted py-2 pl-9 pr-4 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="w-full rounded-xl border border-border bg-surface-muted py-2 pl-9 pr-4 text-fluid-xs text-foreground placeholder:text-muted-foreground focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/20"
         />
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
         {/* FY selector */}
-        <div className="hidden md:flex items-center gap-1.5 rounded-xl border border-border bg-surface-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">
+        <div className="hidden md:flex items-center gap-1.5 rounded-xl border border-border bg-surface-muted px-3 py-1.5 text-fluid-xs font-semibold text-muted-foreground">
           <Calendar className="size-3.5" />
           {getCurrentFY()}
         </div>
 
         {/* Action buttons */}
-        <button className="hidden sm:flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
-          style={{ background: "linear-gradient(135deg,#c0152a,#8b0e1c)" }}>
+        <button
+          className="hidden sm:flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:opacity-90"
+          style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+        >
           <Plus className="size-3.5" /> Sale
         </button>
-        <button className="hidden sm:flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-blue-700">
+        <button className="hidden sm:flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-blue-700">
           <Plus className="size-3.5" /> Purchase
         </button>
-        <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-700">
+        <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-emerald-700">
           <Plus className="size-3.5" /> Payment In
         </button>
 
         {/* Notifications */}
         <button className="relative rounded-xl border border-border p-2 text-muted-foreground hover:text-foreground">
           <Bell className="size-4" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-white" style={{ background: "var(--brand)" }}>3</span>
+          <span
+            className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-white"
+            style={{ background: "var(--brand)" }}
+          >
+            3
+          </span>
         </button>
 
         {/* Profile dropdown */}
         <div className="relative" ref={ref}>
           <button
             onClick={() => setProfileOpen((v) => !v)}
-            className="flex items-center gap-2 rounded-xl border border-border px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted"
+            className="flex items-center gap-2 rounded-xl border border-border px-2.5 py-1.5 text-fluid-xs font-semibold text-foreground hover:bg-surface-muted"
           >
-            <div className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-black text-white" style={{ background: "linear-gradient(135deg,#c0152a,#8b0e1c)" }}>
+            <div
+              className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-black text-white"
+              style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+            >
               {user?.name?.[0] ?? "U"}
             </div>
             <span className="hidden md:block max-w-[100px] truncate">{user?.name ?? "User"}</span>
@@ -81,14 +91,16 @@ export function Topbar({ onMenuClick }: TopbarProps) {
           {profileOpen && (
             <div className="absolute right-0 top-full mt-2 w-52 rounded-2xl border border-border bg-white p-1 shadow-xl">
               <div className="px-3 py-2 border-b border-border mb-1">
-                <p className="text-xs font-bold text-foreground">{user?.name}</p>
-                <p className="text-[11px] text-muted-foreground truncate">{user?.email}</p>
-                <p className="text-[11px] text-muted-foreground">{user?.company}</p>
+                <p className="text-fluid-xs font-bold text-foreground">{user?.name}</p>
+                <p className="text-fluid-xs text-muted-foreground truncate">{user?.email}</p>
+                <p className="text-fluid-xs text-muted-foreground">{user?.company}</p>
               </div>
-              <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs text-muted-foreground hover:bg-surface-muted">Profile Settings</button>
+              <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-fluid-xs text-muted-foreground hover:bg-surface-muted">
+                Profile Settings
+              </button>
               <button
                 onClick={signOut}
-                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-fluid-xs font-semibold text-red-600 hover:bg-red-50"
               >
                 Sign Out
               </button>

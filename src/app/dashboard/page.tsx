@@ -20,17 +20,17 @@ export default function DashboardPage() {
   const user = useRequireAuth();
   const [dateFilter, setDateFilter] = React.useState<DateFilter>("This Month");
 
-  if (!user.name) return null; // redirecting
+  if (!user.name) return null;
 
   return (
     <div className="space-y-5 pb-8">
       {/* Welcome + date filter */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-black text-foreground">
+          <h2 className="text-fluid-xl font-black text-foreground">
             Welcome back, {user.name.split(" ")[0]} 👋
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-fluid-xs text-muted-foreground">
             {user.company} &nbsp;·&nbsp; {getCurrentFY()}
           </p>
         </div>
@@ -41,12 +41,12 @@ export default function DashboardPage() {
               key={f}
               onClick={() => setDateFilter(f)}
               className={cn(
-                "flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition",
+                "flex items-center gap-1 rounded-xl px-3 py-1.5 text-fluid-xs font-semibold transition",
                 dateFilter === f
                   ? "text-white shadow-sm"
                   : "border border-border bg-white text-muted-foreground hover:text-foreground"
               )}
-              style={dateFilter === f ? { background: "linear-gradient(135deg,#c0152a,#8b0e1c)" } : {}}
+              style={dateFilter === f ? { background: "linear-gradient(135deg,#0d7377,#085f63)" } : {}}
             >
               {f === "Custom" && <Calendar className="size-3" />}
               {f}
@@ -73,7 +73,7 @@ export default function DashboardPage() {
           value={formatINR(MOCK_SUMMARY.totalReceivable)}
           sub={`${MOCK_SUMMARY.receivableParties} pending parties`}
           accent=""
-          accentStyle={{ background: "linear-gradient(180deg,#10b981,#059669)" }}
+          accentStyle={{ background: "linear-gradient(180deg,#0d7377,#085f63)" }}
           icon={<TrendingUp className="size-5" />}
           action={{ label: "Collect Now" }}
         />
@@ -82,7 +82,7 @@ export default function DashboardPage() {
           value={formatINR(MOCK_SUMMARY.totalPayable)}
           sub={`${MOCK_SUMMARY.payableSuppliers} pending suppliers`}
           accent=""
-          accentStyle={{ background: "linear-gradient(180deg,#c0152a,#8b0e1c)" }}
+          accentStyle={{ background: "linear-gradient(180deg,#f59e0b,#d97706)" }}
           icon={<TrendingDown className="size-5" />}
           action={{ label: "View Payables" }}
         />
