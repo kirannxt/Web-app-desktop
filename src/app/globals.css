@@ -1,44 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  /* SaiBooks brand */
-  --brand: #c0152a;
-  --brand-dark: #8b0e1c;
-  --brand-light: #fde8eb;
+  /* ── SaiBooks Pro — Teal/Emerald theme ── */
+  --brand:        #0d7377;
+  --brand-dark:   #085f63;
+  --brand-mid:    #14a085;
+  --brand-light:  #d4f5f0;
+  --brand-glow:   rgba(13, 115, 119, 0.28);
 
-  /* Page background gradient stops */
-  --bg-from: #e8eeff;
-  --bg-mid: #f0e8ff;
-  --bg-to: #f8f9ff;
+  /* Sidebar */
+  --sidebar-from: #0a1628;
+  --sidebar-to:   #0d2137;
 
-  /* Surfaces */
-  --background: #f0f4ff;
-  --surface: #ffffff;
-  --surface-muted: #f5f7ff;
-  --foreground: #0f172a;
-  --muted-foreground: #64748b;
-  --border: #dde3f0;
-  --primary: #c0152a;
+  /* Page background */
+  --background:     #eef7f7;
+  --surface:        #ffffff;
+  --surface-muted:  #f0fafa;
+
+  /* Text */
+  --foreground:       #0a1f2e;
+  --muted-foreground: #4a6572;
+
+  /* Borders */
+  --border: #c8e6e8;
+
+  /* Semantic */
+  --primary:            var(--brand);
   --primary-foreground: #ffffff;
-  --ring: #c0152a;
+  --ring:               var(--brand);
+
+  /* Scrollbar */
+  --scrollbar-track: #d4f5f0;
+  --scrollbar-thumb: #0d7377;
+  --scrollbar-thumb-hover: #085f63;
 }
 
+/* ── Tailwind theme tokens ── */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-background:     var(--background);
+  --color-surface:        var(--surface);
+  --color-surface-muted:  var(--surface-muted);
+  --color-foreground:     var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-primary: var(--primary);
+  --color-border:         var(--border);
+  --color-primary:        var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
-  --color-brand-light: var(--brand-light);
+  --color-brand:          var(--brand);
+  --color-brand-dark:     var(--brand-dark);
+  --color-brand-mid:      var(--brand-mid);
+  --color-brand-light:    var(--brand-light);
 }
 
+/* ── Base reset ── */
 *, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Fluid base font: 14px @ 320px → 16px @ 1280px */
+  font-size: clamp(14px, 0.875rem + 0.208vw, 16px);
+  scroll-behavior: smooth;
+}
 
 body {
   background-color: var(--background);
@@ -49,8 +72,33 @@ body {
   overflow-x: hidden;
 }
 
-/* Smooth focus ring */
-input:focus-visible, button:focus-visible {
+/* ── Themed scrollbar (Webkit) ── */
+::-webkit-scrollbar               { width: 6px; height: 6px; }
+::-webkit-scrollbar-track         { background: var(--scrollbar-track); border-radius: 99px; }
+::-webkit-scrollbar-thumb         { background: var(--scrollbar-thumb); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover   { background: var(--scrollbar-thumb-hover); }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+
+/* Sidebar inner scroll — dark variant */
+.sidebar-scroll::-webkit-scrollbar-track       { background: rgba(255,255,255,0.06); }
+.sidebar-scroll::-webkit-scrollbar-thumb       { background: rgba(255,255,255,0.20); }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.35); }
+.sidebar-scroll { scrollbar-color: rgba(255,255,255,0.20) rgba(255,255,255,0.06); }
+
+/* ── Focus ring ── */
+input:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* ── Responsive fluid typography helpers ── */
+.text-fluid-xs   { font-size: clamp(0.65rem,  0.6rem  + 0.25vw, 0.75rem);  }
+.text-fluid-sm   { font-size: clamp(0.75rem,  0.7rem  + 0.26vw, 0.875rem); }
+.text-fluid-base { font-size: clamp(0.875rem, 0.82rem + 0.28vw, 1rem);     }
+.text-fluid-lg   { font-size: clamp(1rem,     0.9rem  + 0.52vw, 1.25rem);  }
+.text-fluid-xl   { font-size: clamp(1.125rem, 0.95rem + 0.9vw,  1.5rem);   }
+.text-fluid-2xl  { font-size: clamp(1.25rem,  1rem    + 1.3vw,  1.875rem); }
+.text-fluid-3xl  { font-size: clamp(1.5rem,   1.1rem  + 2vw,    2.25rem);  }
