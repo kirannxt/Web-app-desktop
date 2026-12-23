@@ -131,34 +131,39 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
 
   const sidebarContent = (
     <div
-      className="flex h-full flex-col"
-      style={{ background: "linear-gradient(180deg,#0a1628 0%,#0d2137 100%)" }}
+      className="flex h-full flex-col border-r border-blue-950/30"
+      style={{
+        background: "linear-gradient(180deg, var(--sidebar-from) 0%, var(--sidebar-via) 55%, var(--sidebar-to) 100%)",
+      }}
     >
       {/* ── Logo ── */}
       <div
         className={cn(
-          "flex items-center gap-3 border-b border-white/10 px-4 py-4",
+          "flex items-center gap-3 border-b border-blue-200/15 px-4 py-4",
           collapsed && "justify-center px-2"
         )}
       >
         <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-          style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-md"
+          style={{
+            background: "linear-gradient(135deg, var(--brand-mid), var(--brand-dark))",
+            boxShadow: "0 4px 14px rgba(59, 130, 246, 0.35)",
+          }}
         >
           <span className="text-base font-black text-white">S</span>
         </div>
         {!collapsed && (
           <div className="min-w-0 flex-1">
             <p className="text-fluid-sm font-black text-white">
-              SaiBooks <span style={{ color: "#5eead4" }}>Pro</span>
+              SaiBooks <span style={{ color: "var(--sidebar-accent)" }}>Pro</span>
             </p>
-            <p className="truncate text-fluid-xs text-slate-400">Billing & GST Accounting</p>
+            <p className="truncate text-fluid-xs text-blue-200/75">Billing & GST Accounting</p>
           </div>
         )}
         {!collapsed && (
           <button
             onClick={() => onCollapse(true)}
-            className="ml-auto hidden text-slate-400 hover:text-white lg:flex"
+            className="ml-auto hidden text-blue-200/75 hover:text-white lg:flex"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -168,12 +173,12 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
       {/* ── Search / Command bar ── */}
       {!collapsed && (
         <div className="px-3 pt-3 pb-1">
-          <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-fluid-xs font-medium text-slate-300 transition hover:bg-white/10"
-            style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.10)" }}>
-            <Search className="size-3.5 shrink-0 text-slate-400" />
-            <span className="flex-1 text-left text-slate-400">Open Anything</span>
-            <kbd className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-slate-500"
-              style={{ background: "rgba(255,255,255,0.08)" }}>
+          <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-fluid-xs font-medium text-blue-100 transition hover:bg-blue-400/15"
+            style={{ background: "rgba(191,219,254,0.09)", border: "1px solid rgba(191,219,254,0.16)" }}>
+            <Search className="size-3.5 shrink-0 text-blue-200/80" />
+            <span className="flex-1 text-left text-blue-200/80">Open Anything</span>
+            <kbd className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-blue-200/70"
+              style={{ background: "rgba(191,219,254,0.12)" }}>
               Ctrl+F
             </kbd>
           </button>
@@ -198,8 +203,8 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3 py-3 text-fluid-sm font-medium transition-all duration-150",
                   active
-                    ? "bg-white/15 text-white"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white",
+                    ? "bg-blue-400/20 text-white ring-1 ring-blue-300/25 shadow-xs"
+                    : "text-blue-100/85 hover:bg-blue-400/12 hover:text-white",
                   collapsed && "justify-center px-2"
                 )}
               >
@@ -218,8 +223,8 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-fluid-sm font-medium transition-all duration-150",
                   active
-                    ? "bg-white/15 text-white"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white",
+                    ? "bg-blue-400/20 text-white ring-1 ring-blue-300/25 shadow-xs"
+                    : "text-blue-100/85 hover:bg-blue-400/12 hover:text-white",
                   collapsed && "justify-center px-2"
                 )}
               >
@@ -228,11 +233,11 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
                   <>
                     <span className="flex-1 text-left">{group.label}</span>
                     {group.action === "add" ? (
-                      <Plus className="size-3.5 text-slate-400" />
+                      <Plus className="size-3.5 text-blue-200/75" />
                     ) : (
                       <ChevronDown
                         className={cn(
-                          "size-3.5 text-slate-400 transition-transform duration-200",
+                          "size-3.5 text-blue-200/75 transition-transform duration-200",
                           isOpen && "rotate-180"
                         )}
                       />
@@ -243,7 +248,7 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
 
               {/* Children */}
               {!collapsed && isOpen && group.children && (
-                <div className="ml-4 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
+                <div className="ml-4 mt-0.5 space-y-0.5 border-l border-blue-200/15 pl-3">
                   {group.children.map((child) => {
                     const childActive = pathname === child.href;
                     return (
@@ -254,10 +259,10 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
                         className={cn(
                           "block rounded-lg px-3 py-2 text-fluid-xs font-medium transition-all",
                           childActive
-                            ? "text-white"
-                            : "text-slate-400 hover:bg-white/10 hover:text-white"
+                            ? "bg-blue-400/15 font-semibold"
+                            : "text-blue-200/75 hover:bg-blue-400/10 hover:text-white"
                         )}
-                        style={childActive ? { color: "#5eead4" } : {}}
+                        style={childActive ? { color: "var(--sidebar-accent)" } : {}}
                       >
                         {child.label}
                       </Link>
@@ -271,11 +276,11 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
       </nav>
 
       {/* ── Bottom: logout ── */}
-      <div className="border-t border-white/10 px-2 py-3">
+      <div className="border-t border-blue-200/15 px-2 py-3">
         <button
           onClick={() => { signOut(); onMobileClose(); }}
           className={cn(
-            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-fluid-sm font-medium text-slate-400 transition-all hover:bg-red-500/20 hover:text-red-400",
+            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-fluid-sm font-medium text-blue-200/80 transition-all hover:bg-red-500/20 hover:text-red-300",
             collapsed && "justify-center px-2"
           )}
           title={collapsed ? "Logout" : undefined}
@@ -289,7 +294,7 @@ export function Sidebar({ collapsed, mobileOpen, onCollapse, onMobileClose }: Si
       {collapsed && (
         <button
           onClick={() => onCollapse(false)}
-          className="hidden items-center justify-center border-t border-white/10 py-3 text-slate-400 hover:text-white lg:flex"
+          className="hidden items-center justify-center border-t border-blue-200/15 py-3 text-blue-200/75 hover:text-white lg:flex"
         >
           <ChevronLeft className="size-4 rotate-180" />
         </button>

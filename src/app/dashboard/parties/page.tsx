@@ -301,7 +301,7 @@ export default function PartiesPage() {
           </button>
           <button onClick={() => setShowForm(true)}
             className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-fluid-xs font-bold text-white transition hover:opacity-90"
-            style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}>
+            style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" }}>
             <Plus className="size-3.5" /> Add Party
           </button>
         </div>
@@ -321,7 +321,7 @@ export default function PartiesPage() {
         <button
           onClick={() => setShowForm(true)}
           className="mt-8 flex items-center gap-2 rounded-full px-8 py-3 text-fluid-sm font-bold text-white shadow-lg transition hover:opacity-90 active:scale-[0.98]"
-          style={{ background: "linear-gradient(135deg,#e11d48,#be123c)", boxShadow: "0 6px 20px rgba(225,29,72,0.35)" }}
+          style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))", boxShadow: "0 6px 20px var(--brand-glow)" }}
         >
           <Plus className="size-4" /> Add Your First Party
         </button>

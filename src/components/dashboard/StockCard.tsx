@@ -41,7 +41,7 @@ export function StockCard() {
 
       <button
         className="mt-4 w-full rounded-xl py-2 text-fluid-xs font-bold text-white transition hover:opacity-90"
-        style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+        style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" }}
       >
         View Full Inventory
       </button>
