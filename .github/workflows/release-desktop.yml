@@ -1,0 +1,58 @@
+name: Build & Release Windows Desktop App
+
+on:
+  push:
+    branches: ["dev"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "desktop-release"
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Set release version
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -match "^v(.+)$") {
+            $pkg.version = $Matches[1]
+          } else {
+            $parts = $pkg.version.Split(".")
+            $pkg.version = "$($parts[0]).$($parts[1]).${{ github.run_number }}"
+          }
+          $pkg | ConvertTo-Json -Depth 10 | Set-Content package.json -Encoding utf8
+
+      - name: Build static web export
+        run: pnpm exec next build --webpack
+
+      - name: Build & publish Windows installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm exec electron-builder --win --publish always

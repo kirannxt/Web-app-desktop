@@ -17,6 +17,7 @@
 
 # Production
 /build
+/dist-electron/
 
 # Debug
 npm-debug.log*
