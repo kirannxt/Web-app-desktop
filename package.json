@@ -2,17 +2,23 @@
   "name": "my-platform",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/main.cjs",
   "description": "UI-only Next.js application shell and design system foundation for web and future cross-platform desktop support.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "electron": "electron .",
+    "desktop:preview": "next build --webpack && electron .",
+    "desktop:build": "next build --webpack && electron-builder --win",
+    "desktop:publish": "next build --webpack && electron-builder --win --publish always"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "electron-updater": "^6.8.11",
     "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "radix-ui": "^1.8.1",
@@ -26,6 +32,8 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4.3.5",
