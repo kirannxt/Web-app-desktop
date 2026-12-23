@@ -50,14 +50,14 @@ export function Topbar({ onMenuClick }: TopbarProps) {
         {/* Action buttons */}
         <button
           className="hidden sm:flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:opacity-90"
-          style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+          style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" }}
         >
           <Plus className="size-3.5" /> Sale
         </button>
-        <button className="hidden sm:flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-blue-700">
+        <button className="hidden sm:flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-sky-700">
           <Plus className="size-3.5" /> Purchase
         </button>
-        <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-emerald-700">
+        <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-indigo-700">
           <Plus className="size-3.5" /> Payment In
         </button>
 
@@ -80,7 +80,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
           >
             <div
               className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-black text-white"
-              style={{ background: "linear-gradient(135deg,#0d7377,#085f63)" }}
+              style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" }}
             >
               {user?.name?.[0] ?? "U"}
             </div>

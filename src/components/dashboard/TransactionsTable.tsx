@@ -63,7 +63,7 @@ export function TransactionsTable() {
               "shrink-0 rounded-lg px-3 py-1 text-fluid-xs font-semibold transition",
               filter === f ? "text-white" : "text-muted-foreground hover:bg-surface-muted"
             )}
-            style={filter === f ? { background: "linear-gradient(135deg,#0d7377,#085f63)" } : {}}
+            style={filter === f ? { background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" } : {}}
           >
             {f}
           </button>

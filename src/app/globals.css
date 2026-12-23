@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  /* ── SaiBooks Pro — Teal/Emerald theme ── */
-  --brand:        #0d7377;
-  --brand-dark:   #085f63;
-  --brand-mid:    #14a085;
-  --brand-light:  #d4f5f0;
-  --brand-glow:   rgba(13, 115, 119, 0.28);
+  /* ── SaiBooks Pro — Blue theme ── */
+  --brand:        #2563eb;
+  --brand-dark:   #1d4ed8;
+  --brand-mid:    #3b82f6;
+  --brand-light:  #dbeafe;
+  --brand-glow:   rgba(37, 99, 235, 0.28);
 
-  /* Sidebar */
-  --sidebar-from: #0a1628;
-  --sidebar-to:   #0d2137;
+  /* Sidebar — matches login blue theme */
+  --sidebar-from:   #0f224d;
+  --sidebar-via:    #163270;
+  --sidebar-to:     #1a3b86;
+  --sidebar-accent: #93c5fd;
 
   /* Page background */
-  --background:     #eef7f7;
+  --background:     #eff6ff;
   --surface:        #ffffff;
-  --surface-muted:  #f0fafa;
+  --surface-muted:  #f4f8ff;
 
   /* Text */
-  --foreground:       #0a1f2e;
-  --muted-foreground: #4a6572;
+  --foreground:       #0f172a;
+  --muted-foreground: #475569;
 
   /* Borders */
-  --border: #c8e6e8;
+  --border: #cbdcf7;
 
   /* Semantic */
   --primary:            var(--brand);
@@ -30,9 +32,9 @@
   --ring:               var(--brand);
 
   /* Scrollbar */
-  --scrollbar-track: #d4f5f0;
-  --scrollbar-thumb: #0d7377;
-  --scrollbar-thumb-hover: #085f63;
+  --scrollbar-track: #dbeafe;
+  --scrollbar-thumb: #2563eb;
+  --scrollbar-thumb-hover: #1d4ed8;
 }
 
 /* ── Tailwind theme tokens ── */
@@ -81,11 +83,11 @@ body {
 /* Firefox */
 * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
 
-/* Sidebar inner scroll — dark variant */
-.sidebar-scroll::-webkit-scrollbar-track       { background: rgba(255,255,255,0.06); }
-.sidebar-scroll::-webkit-scrollbar-thumb       { background: rgba(255,255,255,0.20); }
-.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.35); }
-.sidebar-scroll { scrollbar-color: rgba(255,255,255,0.20) rgba(255,255,255,0.06); }
+/* Sidebar inner scroll — blue variant */
+.sidebar-scroll::-webkit-scrollbar-track       { background: rgba(191,219,254,0.08); }
+.sidebar-scroll::-webkit-scrollbar-thumb       { background: rgba(147,197,253,0.28); }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(147,197,253,0.45); }
+.sidebar-scroll { scrollbar-color: rgba(147,197,253,0.28) rgba(191,219,254,0.08); }
 
 /* ── Focus ring ── */
 input:focus-visible,

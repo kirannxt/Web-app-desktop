@@ -42,7 +42,7 @@ export function SalesChart() {
                   ? "text-white"
                   : "bg-surface-muted text-muted-foreground hover:text-foreground"
               )}
-              style={filter === f.value ? { background: "linear-gradient(135deg,#0d7377,#085f63)" } : {}}
+              style={filter === f.value ? { background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" } : {}}
             >
               {f.label}
             </button>
@@ -75,25 +75,25 @@ export function SalesChart() {
         <AreaChart data={MOCK_CHART_DATA} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="gradSale" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#0d7377" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#0d7377" stopOpacity={0} />
+              <stop offset="5%" stopColor="#2563eb" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gradPurchase" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.35} />
               <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e0f2f1" />
-          <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#4a6572" }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: "#4a6572" }} axisLine={false} tickLine={false}
+          <CartesianGrid strokeDasharray="3 3" stroke="#dbeafe" />
+          <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#475569" }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fontSize: 11, fill: "#475569" }} axisLine={false} tickLine={false}
             tickFormatter={(v: number) => `₹${(v / 1000).toFixed(0)}k`} />
           <Tooltip
             formatter={(value, name) => [formatINR(Number(value)), name === "sale" ? "Sales" : "Purchases"]}
-            contentStyle={{ borderRadius: 12, border: "1px solid #c8e6e8", fontSize: 12 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #cbdcf7", fontSize: 12 }}
           />
           <Legend formatter={(v) => v === "sale" ? "Sales" : "Purchases"} wrapperStyle={{ fontSize: 12 }} />
           {(filter === "both" || filter === "sale") && (
-            <Area type="monotone" dataKey="sale" stroke="#0d7377" strokeWidth={2} fill="url(#gradSale)" dot={false} activeDot={{ r: 4 }} />
+            <Area type="monotone" dataKey="sale" stroke="#2563eb" strokeWidth={2} fill="url(#gradSale)" dot={false} activeDot={{ r: 4 }} />
           )}
           {(filter === "both" || filter === "purchase") && (
             <Area type="monotone" dataKey="purchase" stroke="#f59e0b" strokeWidth={2} fill="url(#gradPurchase)" dot={false} activeDot={{ r: 4 }} />

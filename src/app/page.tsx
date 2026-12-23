@@ -14,22 +14,22 @@ export default function LoginPage() {
   return (
     <div
       className="relative flex min-h-screen w-full overflow-hidden"
-      style={{ background: "linear-gradient(135deg,#d4f5f0 0%,#e0f7f4 35%,#eef7f7 65%,#f0fafa 100%)" }}
+      style={{ background: "linear-gradient(135deg,#dbeafe 0%,#e0ecff 35%,#eff6ff 65%,#f4f8ff 100%)" }}
     >
       {/* Decorative blobs */}
       <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full opacity-40 blur-3xl"
-        style={{ background: "radial-gradient(circle,#0d7377,transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle,#2563eb,transparent 70%)" }} />
       <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle,#14a085,transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle,#3b82f6,transparent 70%)" }} />
       <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/3 h-64 w-64 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle,#085f63,transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle,#1d4ed8,transparent 70%)" }} />
 
       {/* ── Left branding panel (desktop only) ── */}
       <div className="relative hidden flex-col justify-between p-10 lg:flex lg:w-[52%] xl:w-[55%]">
         {/* Top brand mark */}
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl"
-            style={{ background: "linear-gradient(135deg,#0d7377,#085f63)", boxShadow: "0 6px 20px rgba(13,115,119,0.35)" }}>
+            style={{ background: "linear-gradient(135deg,var(--brand),var(--brand-dark))", boxShadow: "0 6px 20px var(--brand-glow)" }}>
             <span className="text-base font-black text-white">S</span>
           </div>
           <div>
@@ -43,7 +43,7 @@ export default function LoginPage() {
         {/* Centre hero text */}
         <div className="max-w-md">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-fluid-xs font-semibold text-white"
-            style={{ background: "linear-gradient(90deg,#0d7377,#085f63)" }}>
+            style={{ background: "linear-gradient(90deg,var(--brand),var(--brand-dark))" }}>
             <Zap className="size-3" /> Trusted by Sai Sign &amp; Graphics
           </div>
           <h2 className="text-fluid-3xl font-black leading-tight tracking-tight text-foreground">
@@ -82,7 +82,7 @@ export default function LoginPage() {
       <div className="flex w-full items-center justify-center px-4 py-8 sm:px-8 lg:w-[48%] xl:w-[45%]">
         <div
           className="w-full max-w-md rounded-3xl border border-white/70 bg-white/85 p-7 shadow-2xl backdrop-blur-xl sm:p-9"
-          style={{ boxShadow: "0 24px 64px rgba(13,115,119,0.14)" }}
+          style={{ boxShadow: "0 24px 64px rgba(37,99,235,0.14)" }}
         >
           <LoginForm />
         </div>

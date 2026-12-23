@@ -112,7 +112,7 @@ export function LoginForm() {
       <div className="mb-6 flex flex-col items-center gap-1">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg"
-            style={{ background: "linear-gradient(135deg, #0d7377 0%, #085f63 100%)", boxShadow: "0 8px 24px rgba(13,115,119,0.35)" }}>
+            style={{ background: "linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%)", boxShadow: "0 8px 24px var(--brand-glow)" }}>
             <span className="text-xl font-black text-white">S</span>
           </div>
           <div>
@@ -200,7 +200,7 @@ export function LoginForm() {
 
         <button type="submit" disabled={loading}
           className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ background: "linear-gradient(135deg, #0d7377 0%, #085f63 100%)", boxShadow: "0 4px 16px rgba(13,115,119,0.30)" }}>
+          style={{ background: "linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%)", boxShadow: "0 4px 16px var(--brand-glow)" }}>
           {loading ? <><Loader2 className="size-4 animate-spin" /> Signing in…</> : <><Lock className="size-4" /> Sign In to Dashboard</>}
         </button>
       </form>

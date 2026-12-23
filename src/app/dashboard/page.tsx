@@ -46,7 +46,7 @@ export default function DashboardPage() {
                   ? "text-white shadow-sm"
                   : "border border-border bg-white text-muted-foreground hover:text-foreground"
               )}
-              style={dateFilter === f ? { background: "linear-gradient(135deg,#0d7377,#085f63)" } : {}}
+              style={dateFilter === f ? { background: "linear-gradient(135deg,var(--brand),var(--brand-dark))" } : {}}
             >
               {f === "Custom" && <Calendar className="size-3" />}
               {f}
@@ -73,7 +73,7 @@ export default function DashboardPage() {
           value={formatINR(MOCK_SUMMARY.totalReceivable)}
           sub={`${MOCK_SUMMARY.receivableParties} pending parties`}
           accent=""
-          accentStyle={{ background: "linear-gradient(180deg,#0d7377,#085f63)" }}
+          accentStyle={{ background: "linear-gradient(180deg,#0284c7,#0369a1)" }}
           icon={<TrendingUp className="size-5" />}
           action={{ label: "Collect Now" }}
         />
