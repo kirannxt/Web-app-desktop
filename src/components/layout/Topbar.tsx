@@ -4,7 +4,8 @@ import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { getCurrentFY } from "@/lib/format";
-import { ArrowLeft, Search, Plus, Bell, ChevronDown, Menu, Calendar } from "lucide-react";
+import { FONT_SIZE_OPTIONS, useFontSize } from "@/lib/font-size";
+import { ArrowLeft, Search, Plus, Bell, ChevronDown, Menu, Calendar, Type, Check, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TopbarProps {
@@ -15,8 +16,11 @@ export function Topbar({ onMenuClick }: TopbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, signOut } = useAuth();
+  const { fontSize, setFontSize } = useFontSize();
   const [profileOpen, setProfileOpen] = React.useState(false);
+  const [fontOpen, setFontOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
+  const fontRef = React.useRef<HTMLDivElement>(null);
   const visitedCountRef = React.useRef(0);
   const lastPathRef = React.useRef<string | null>(null);
 
@@ -44,10 +48,20 @@ export function Topbar({ onMenuClick }: TopbarProps) {
   React.useEffect(() => {
     function handler(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setProfileOpen(false);
+      if (fontRef.current && !fontRef.current.contains(e.target as Node)) setFontOpen(false);
     }
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
+
+  const currentFontIndex = FONT_SIZE_OPTIONS.findIndex((o) => o.value === fontSize);
+  const currentFontOption = FONT_SIZE_OPTIONS[currentFontIndex] ?? FONT_SIZE_OPTIONS[1]!;
+
+  function stepFontSize(delta: -1 | 1) {
+    const nextIdx = Math.min(FONT_SIZE_OPTIONS.length - 1, Math.max(0, currentFontIndex + delta));
+    const next = FONT_SIZE_OPTIONS[nextIdx];
+    if (next) setFontSize(next.value);
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-white/90 px-3 backdrop-blur-md sm:gap-3 sm:px-4">
@@ -104,6 +118,79 @@ export function Topbar({ onMenuClick }: TopbarProps) {
         <button className="hidden md:flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-fluid-xs font-bold text-white transition hover:bg-indigo-700">
           <Plus className="size-3.5" /> Payment In
         </button>
+
+        {/* Font size selector */}
+        <div className="relative" ref={fontRef}>
+          <button
+            type="button"
+            onClick={() => {
+              setFontOpen((v) => !v);
+              setProfileOpen(false);
+            }}
+            aria-label="Change font size"
+            title={`Font size: ${currentFontOption.label}`}
+            className="flex items-center gap-1.5 rounded-xl border border-border bg-surface-muted px-2.5 py-1.5 text-fluid-xs font-semibold text-foreground transition hover:border-blue-300 hover:bg-blue-50"
+          >
+            <Type className="size-3.5 text-primary" />
+            <span className="hidden sm:inline">{currentFontOption.shortLabel}</span>
+            <ChevronDown className={cn("size-3 text-muted-foreground transition-transform", fontOpen && "rotate-180")} />
+          </button>
+
+          {fontOpen && (
+            <div className="absolute right-0 top-full z-40 mt-2 w-56 rounded-2xl border border-border bg-white p-2 shadow-xl">
+              <div className="mb-1.5 flex items-center justify-between border-b border-border px-2 pb-2">
+                <span className="text-fluid-xs font-bold text-foreground">Font Size</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => stepFontSize(-1)}
+                    disabled={currentFontIndex <= 0}
+                    aria-label="Decrease font size"
+                    className="rounded-lg border border-border p-1 text-muted-foreground hover:bg-surface-muted disabled:opacity-40"
+                  >
+                    <Minus className="size-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepFontSize(1)}
+                    disabled={currentFontIndex >= FONT_SIZE_OPTIONS.length - 1}
+                    aria-label="Increase font size"
+                    className="rounded-lg border border-border p-1 text-muted-foreground hover:bg-surface-muted disabled:opacity-40"
+                  >
+                    <Plus className="size-3" />
+                  </button>
+                </div>
+              </div>
+              <div className="space-y-0.5">
+                {FONT_SIZE_OPTIONS.map((opt) => {
+                  const selected = opt.value === fontSize;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        setFontSize(opt.value);
+                        setFontOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left transition",
+                        selected
+                          ? "bg-blue-50 font-semibold text-primary"
+                          : "text-foreground hover:bg-surface-muted"
+                      )}
+                    >
+                      <div>
+                        <p className="text-fluid-xs font-semibold">{opt.label}</p>
+                        <p className="text-[11px] text-muted-foreground">{opt.description}</p>
+                      </div>
+                      {selected && <Check className="size-3.5 text-primary" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Notifications */}
         <button className="relative rounded-xl border border-border p-2 text-muted-foreground hover:text-foreground">
