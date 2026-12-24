@@ -122,6 +122,15 @@ function createMainWindow() {
     return { action: "deny" };
   });
 
+  win.on("app-command", (_event, cmd) => {
+    if (cmd === "browser-backward" && win.webContents.navigationHistory?.canGoBack()) {
+      const currentPath = new URL(win.webContents.getURL()).pathname;
+      if (currentPath !== "/") {
+        win.webContents.navigationHistory.goBack();
+      }
+    }
+  });
+
   const devUrl = process.env.ELECTRON_DEV_URL;
   if (devUrl) {
     win.loadURL(devUrl);
