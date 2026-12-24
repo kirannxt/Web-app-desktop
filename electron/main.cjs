@@ -1,6 +1,6 @@
 "use strict";
 
-const { app, BrowserWindow, dialog, ipcMain, protocol, net, shell } = require("electron");
+const { app, BrowserWindow, ipcMain, protocol, net, shell } = require("electron");
 const { autoUpdater } = require("electron-updater");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -9,6 +9,27 @@ const { pathToFileURL } = require("node:url");
 const APP_SCHEME = "app";
 const APP_HOST = "saibooks";
 const OUT_DIR = path.resolve(__dirname, "..", "out");
+
+let mainWin = null;
+let updateState = {
+  status: "idle",
+  version: app.getVersion(),
+  availableVersion: null,
+  percent: 0,
+  message: null,
+};
+
+function broadcastUpdateState(patch) {
+  updateState = { ...updateState, ...patch, version: app.getVersion() };
+  if (mainWin && !mainWin.isDestroyed()) {
+    mainWin.webContents.send("app:update-status", updateState);
+    if (updateState.status === "downloading") {
+      mainWin.setProgressBar(Math.max(0.05, Math.min(1, updateState.percent / 100)));
+    } else {
+      mainWin.setProgressBar(-1);
+    }
+  }
+}
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -61,35 +82,79 @@ function registerStaticProtocol() {
   });
 }
 
-function setupAutoUpdater(win) {
+function initAutoUpdater() {
   if (!app.isPackaged) return;
 
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
 
+  autoUpdater.on("checking-for-update", () => {
+    broadcastUpdateState({ status: "checking", percent: 0, message: null });
+  });
+
+  autoUpdater.on("update-available", (info) => {
+    broadcastUpdateState({
+      status: "downloading",
+      availableVersion: info?.version ?? null,
+      percent: 0,
+      message: null,
+    });
+  });
+
+  autoUpdater.on("update-not-available", () => {
+    broadcastUpdateState({
+      status: "up-to-date",
+      availableVersion: null,
+      percent: 0,
+      message: "You are on the latest version.",
+    });
+  });
+
+  autoUpdater.on("download-progress", (progress) => {
+    broadcastUpdateState({
+      status: "downloading",
+      percent: Math.round(progress?.percent ?? 0),
+    });
+  });
+
+  autoUpdater.on("update-downloaded", (info) => {
+    broadcastUpdateState({
+      status: "downloaded",
+      availableVersion: info?.version ?? updateState.availableVersion,
+      percent: 100,
+      message: "Update ready. Restart to apply silently.",
+    });
+  });
+
   autoUpdater.on("error", (err) => {
     console.error("[auto-updater]", err?.message ?? err);
-  });
-
-  autoUpdater.on("update-downloaded", async (info) => {
-    if (win.isDestroyed()) return;
-    const { response } = await dialog.showMessageBox(win, {
-      type: "info",
-      title: "Update Ready",
-      message: `SaiBooks Pro v${info.version} has been downloaded.`,
-      detail: "Restart the app now to load the latest pages and updates?",
-      buttons: ["Restart & Update", "Later"],
-      defaultId: 0,
-      cancelId: 1,
+    broadcastUpdateState({
+      status: "error",
+      percent: 0,
+      message: err?.message ?? "Update check failed.",
     });
-    if (response === 0) {
-      autoUpdater.quitAndInstall();
-    }
   });
+}
 
-  autoUpdater.checkForUpdates().catch((err) => {
-    console.error("[auto-updater]", err?.message ?? err);
-  });
+function checkForUpdatesQuietly() {
+  if (!app.isPackaged) {
+    broadcastUpdateState({
+      status: "up-to-date",
+      message: "Auto-updates run in the installed desktop app.",
+    });
+    return Promise.resolve(updateState);
+  }
+  return autoUpdater
+    .checkForUpdates()
+    .then(() => updateState)
+    .catch((err) => {
+      console.error("[auto-updater]", err?.message ?? err);
+      broadcastUpdateState({
+        status: "error",
+        message: err?.message ?? "Unable to check for updates.",
+      });
+      return updateState;
+    });
 }
 
 function createMainWindow() {
@@ -110,9 +175,17 @@ function createMainWindow() {
     },
   });
 
+  mainWin = win;
+
   win.once("ready-to-show", () => {
     win.show();
-    setupAutoUpdater(win);
+    if (app.isPackaged) {
+      checkForUpdatesQuietly();
+    }
+  });
+
+  win.on("closed", () => {
+    if (mainWin === win) mainWin = null;
   });
 
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -140,8 +213,19 @@ function createMainWindow() {
 }
 
 app.whenReady().then(() => {
+  initAutoUpdater();
+
   ipcMain.on("app:clear-history", (event) => {
     event.sender.navigationHistory?.clear?.();
+  });
+
+  ipcMain.handle("app:get-update-state", () => updateState);
+  ipcMain.handle("app:check-for-updates", () => checkForUpdatesQuietly());
+  ipcMain.handle("app:install-update", () => {
+    if (app.isPackaged && updateState.status === "downloaded") {
+      // isSilent = true (/S), isForceRunAfter = true (--force-run)
+      autoUpdater.quitAndInstall(true, true);
+    }
   });
 
   if (!process.env.ELECTRON_DEV_URL) {
