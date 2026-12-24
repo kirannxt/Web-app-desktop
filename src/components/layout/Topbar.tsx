@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { getCurrentFY } from "@/lib/format";
 import { FONT_SIZE_OPTIONS, useFontSize } from "@/lib/font-size";
-import { ArrowLeft, Search, Plus, Bell, ChevronDown, Menu, Calendar, Type, Check, Minus } from "lucide-react";
+import { useDesktopUpdater } from "@/lib/updater";
+import { ArrowLeft, Search, Plus, Bell, ChevronDown, Menu, Calendar, Type, Check, Minus, RefreshCw, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TopbarProps {
@@ -17,6 +18,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
   const router = useRouter();
   const { user, signOut } = useAuth();
   const { fontSize, setFontSize } = useFontSize();
+  const updater = useDesktopUpdater();
   const [profileOpen, setProfileOpen] = React.useState(false);
   const [fontOpen, setFontOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
@@ -192,6 +194,55 @@ export function Topbar({ onMenuClick }: TopbarProps) {
           )}
         </div>
 
+        {/* Desktop App Update option */}
+        {updater.isDesktop && (
+          updater.status === "downloaded" ? (
+            <button
+              type="button"
+              onClick={() => void updater.installUpdate()}
+              title={`Silently install v${updater.availableVersion ?? ""} and restart`}
+              className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-fluid-xs font-bold text-white shadow-xs transition hover:bg-emerald-700"
+            >
+              <Download className="size-3.5" />
+              <span className="hidden sm:inline">Update Ready</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void updater.checkForUpdates()}
+              disabled={updater.status === "checking" || updater.status === "downloading"}
+              title={
+                updater.message ??
+                (updater.version ? `Current version v${updater.version} · Check for updates` : "Check for updates")
+              }
+              className={cn(
+                "flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-fluid-xs font-semibold transition",
+                updater.status === "downloading"
+                  ? "border-blue-300 bg-blue-50 text-primary"
+                  : updater.status === "up-to-date"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-border bg-surface-muted text-foreground hover:border-blue-300 hover:bg-blue-50"
+              )}
+            >
+              <RefreshCw
+                className={cn(
+                  "size-3.5",
+                  (updater.status === "checking" || updater.status === "downloading") && "animate-spin text-primary"
+                )}
+              />
+              <span className="hidden sm:inline">
+                {updater.status === "checking"
+                  ? "Checking…"
+                  : updater.status === "downloading"
+                    ? `${updater.percent}%`
+                    : updater.status === "up-to-date"
+                      ? "Up to date"
+                      : "Update"}
+              </span>
+            </button>
+          )
+        )}
+
         {/* Notifications */}
         <button className="relative rounded-xl border border-border p-2 text-muted-foreground hover:text-foreground">
           <Bell className="size-4" />
@@ -229,6 +280,33 @@ export function Topbar({ onMenuClick }: TopbarProps) {
               <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-fluid-xs text-muted-foreground hover:bg-surface-muted">
                 Profile Settings
               </button>
+              {updater.isDesktop && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (updater.status === "downloaded") {
+                      void updater.installUpdate();
+                    } else {
+                      void updater.checkForUpdates();
+                    }
+                  }}
+                  disabled={updater.status === "checking" || updater.status === "downloading"}
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-fluid-xs font-medium text-foreground hover:bg-surface-muted disabled:opacity-60"
+                >
+                  <span>
+                    {updater.status === "downloaded"
+                      ? `Restart & Update (v${updater.availableVersion ?? ""})`
+                      : updater.status === "downloading"
+                        ? `Downloading ${updater.percent}%…`
+                        : updater.status === "checking"
+                          ? "Checking for updates…"
+                          : "Check for Updates"}
+                  </span>
+                  {updater.version && (
+                    <span className="text-[10px] text-muted-foreground">v{updater.version}</span>
+                  )}
+                </button>
+              )}
               <button
                 onClick={signOut}
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-fluid-xs font-semibold text-red-600 hover:bg-red-50"
