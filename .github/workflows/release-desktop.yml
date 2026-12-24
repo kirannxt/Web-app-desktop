@@ -48,9 +48,21 @@ jobs:
             $pkg.version = "$($parts[0]).$($parts[1]).${{ github.run_number }}"
           }
           $pkg | ConvertTo-Json -Depth 10 | Set-Content package.json -Encoding utf8
+          "RELEASE_VERSION=$($pkg.version)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Build static web export
         run: pnpm exec next build --webpack
+
+      - name: Ensure GitHub release exists
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "v$env:RELEASE_VERSION"
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "SaiBooks Pro $tag" --notes "Automated desktop build from ${{ github.ref_name }}"
+          }
 
       - name: Build & publish Windows installer
         env:

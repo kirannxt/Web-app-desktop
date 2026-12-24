@@ -3,10 +3,14 @@
 import * as React from "react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
+import { useRequireAuth } from "@/lib/auth";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const user = useRequireAuth();
   const [collapsed, setCollapsed] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  if (!user.name) return null;
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: "var(--background)" }}>

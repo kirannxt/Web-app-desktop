@@ -1,6 +1,6 @@
 "use strict";
 
-const { app, BrowserWindow, dialog, protocol, net, shell } = require("electron");
+const { app, BrowserWindow, dialog, ipcMain, protocol, net, shell } = require("electron");
 const { autoUpdater } = require("electron-updater");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -131,6 +131,10 @@ function createMainWindow() {
 }
 
 app.whenReady().then(() => {
+  ipcMain.on("app:clear-history", (event) => {
+    event.sender.navigationHistory?.clear?.();
+  });
+
   if (!process.env.ELECTRON_DEV_URL) {
     registerStaticProtocol();
   }

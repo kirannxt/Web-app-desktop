@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { getCurrentFY } from "@/lib/format";
-import { Search, Plus, Bell, ChevronDown, Menu, Calendar } from "lucide-react";
+import { ArrowLeft, Search, Plus, Bell, ChevronDown, Menu, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TopbarProps {
@@ -11,9 +12,34 @@ interface TopbarProps {
 }
 
 export function Topbar({ onMenuClick }: TopbarProps) {
+  const pathname = usePathname();
+  const router = useRouter();
   const { user, signOut } = useAuth();
   const [profileOpen, setProfileOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
+  const visitedCountRef = React.useRef(0);
+  const lastPathRef = React.useRef<string | null>(null);
+
+  React.useEffect(() => {
+    if (lastPathRef.current !== pathname) {
+      lastPathRef.current = pathname;
+      visitedCountRef.current += 1;
+    }
+  }, [pathname]);
+
+  const normalizedPath = pathname.endsWith("/") && pathname.length > 1
+    ? pathname.slice(0, -1)
+    : pathname;
+  const canGoBack = normalizedPath !== "/dashboard";
+
+  function handleBack() {
+    if (!canGoBack) return;
+    if (visitedCountRef.current > 1) {
+      router.back();
+    } else {
+      router.push("/dashboard");
+    }
+  }
 
   React.useEffect(() => {
     function handler(e: MouseEvent) {
@@ -28,6 +54,24 @@ export function Topbar({ onMenuClick }: TopbarProps) {
       {/* Hamburger (mobile) */}
       <button onClick={onMenuClick} className="lg:hidden text-muted-foreground hover:text-foreground">
         <Menu className="size-5" />
+      </button>
+
+      {/* Back navigation (hidden on login page since Topbar is dashboard-only) */}
+      <button
+        type="button"
+        onClick={handleBack}
+        disabled={!canGoBack}
+        aria-label="Go back"
+        title={canGoBack ? "Go back" : "Already on Dashboard"}
+        className={cn(
+          "flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1.5 text-fluid-xs font-semibold transition",
+          canGoBack
+            ? "bg-surface-muted text-foreground hover:border-blue-300 hover:bg-blue-50"
+            : "cursor-not-allowed bg-surface-muted/50 text-muted-foreground/50"
+        )}
+      >
+        <ArrowLeft className="size-3.5" />
+        <span className="hidden sm:inline">Back</span>
       </button>
 
       {/* Search */}

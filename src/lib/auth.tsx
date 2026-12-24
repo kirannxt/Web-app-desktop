@@ -72,6 +72,7 @@ function getServerUserSnapshot(): AuthUser | null {
 const emptySubscribe = () => () => {};
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const user = React.useSyncExternalStore(
     subscribeAuth,
     getUserSnapshot,
@@ -92,7 +93,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   function signOut() {
     sessionStorage.removeItem(SESSION_KEY);
+    window.desktopApp?.clearHistory?.();
     notifyAuth();
+    router.replace("/");
   }
 
   return (
