@@ -83,7 +83,7 @@ export function LoginForm() {
     try {
       const credential = tab === "password" ? form.password : pinDigits.join("");
       await signIn(form.identifier, credential);
-      router.push("/dashboard");
+      router.replace("/dashboard");
     } catch {
       setErrors({ form: "Invalid credentials. Please try again." });
     } finally {
